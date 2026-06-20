@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Stock Portfolio Tracker</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+padding:30px;
+}
+
+.container{
+display:flex;
+justify-content:space-between;
+}
+
+.left{
+width:60%;
+}
+
+.right{
+width:30%;
+border-left:2px solid gray;
+padding-left:20px;
+}
+
+input,button{
+padding:10px;
+margin:10px;
+}
+
+#output{
+margin-top:20px;
+}
+
+.stock{
+padding:8px;
+background:#f2f2f2;
+margin:5px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Stock Portfolio Tracker</h1>
+
+<div class="container">
+
+<div class="left">
+
+<label>Stock Name:</label>
+<input type="text" id="stock">
+
+<br>
+
+<label>Quantity:</label>
+<input type="number" id="qty">
+
+<br>
+
+<button onclick="addStock()">Add Stock</button>
+
+<button onclick="saveFile()">Save TXT</button>
+
+<div id="output"></div>
+
+</div>
+
+
+<div class="right">
+
+<h2>Available Stocks</h2>
+
+<div class="stock">AAPL → $180</div>
+<div class="stock">TSLA → $250</div>
+<div class="stock">GOOG → $140</div>
+<div class="stock">MSFT → $350</div>
+<div class="stock">AMZN → $130</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+let prices={
+AAPL:180,
+TSLA:250,
+GOOG:140,
+MSFT:350,
+AMZN:130
+};
+
+let total=0;
+let result="";
+
+function addStock(){
+
+let stock=
+document.getElementById("stock")
+.value
+.toUpperCase();
+
+let qty=
+Number(
+document.getElementById("qty")
+.value
+);
+
+if(stock in prices){
+
+let value=
+prices[stock]*qty;
+
+total+=value;
+
+result+=
+`
+<p>
+${stock}
+|
+Qty: ${qty}
+|
+Value: $${value}
+</p>
+`;
+
+document
+.getElementById("output")
+.innerHTML=
+
+result+
+
+`<h2>Total Investment = $${total}</h2>`;
+
+}
+
+else{
+alert("Stock not available");
+}
+
+}
+
+
+function saveFile(){
+
+let data=
+document
+.getElementById("output")
+.innerText;
+
+let blob=
+new Blob(
+[data],
+{
+type:"text/plain"
+}
+);
+
+let a=
+document
+.createElement("a");
+
+a.href=
+URL.createObjectURL(blob);
+
+a.download=
+"portfolio.txt";
+
+a.click();
+
+}
+
+</script>
+
+</body>
+
+</html>
